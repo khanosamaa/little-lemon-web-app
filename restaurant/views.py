@@ -34,8 +34,9 @@ def register(request):
     username = request.data.get("username")
     password = request.data.get("password")
 
-    if username and password:
-        user = User.objects.create_user(username=username, password=password)
-        token = Token.objects.create(user=user)
-        return Response({"token": token.key})
-    return Response({"error": "Username and password required"})
+    if not username or not password:
+        return Response({"error": "Username and password required"})
+
+    user = User.objects.create_user(username=username, password=password)
+    token = Token.objects.create(user=user)
+    return Response({"token": token.key})
